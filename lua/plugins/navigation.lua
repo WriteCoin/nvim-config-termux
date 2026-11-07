@@ -53,14 +53,34 @@ return {
 		},
 	},
 	-- Приспособить русскую раскладку к командам
-	-- {
-	--     'Wansmer/langmapper.nvim',
-	--     lazy = false,
-	--     priority = 1, -- High priority is needed if you will use `autoremap()`
-	--     config = function()
-	-- 		require('langmapper').setup({--[[ your config ]]})
-	--     end,
-	-- },
+	{
+		"Wansmer/langmapper.nvim",
+		lazy = false,
+		-- High priority is needed if you will use `autoremap()`
+		priority = 1,
+		config = function()
+			require("langmapper").setup({
+				-- обязательно true, иначе привязки от лениво загружаемых плагинов не будут перехвачены
+				hack_keymap = true,
+				-- Создавать маппинги для всех Ctrl-биндингов
+				map_all_ctrl = true,
+				-- Включая визуальный режим
+				ctrl_map_modes = { "n", "v", "x", "s" },
+				-- 1. Стандартная английская раскладка (default_layout)
+				-- Порядок и длина должны полностью совпадать с layouts.ru.layout ниже
+				default_layout = [[ABCDEFGHIJKLMNOPQRSTUVWXYZ<>?:"{}~@#$^&abcdefghijklmnopqrstuvwxyz,./;'[]`]],
+
+				-- 2. Настройка русской раскладки
+				layouts = {
+					ru = {
+						id = "ru", -- Идентификатор раскладки, должен совпадать с названием, возвращаемым вашей системной командой (например, xkb-switch)
+						-- Следующая строка должна соответствовать символам default_layout один за другим
+						layout = [[ФИСВУПАРШОЛДЬТЩЗЙКЫЕГМЦЧНЯБЮ,ЖЭХЪË"№;:?фисвуапршолдьтщзйкыегмцчнябю.жэхъё]],
+					},
+				},
+			})
+		end,
+	},
 	-- {
 	--     "nvim-telescope/telescope-fzf-native.nvim",
 	--     build = "make",

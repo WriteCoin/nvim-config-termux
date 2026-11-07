@@ -11,13 +11,37 @@ return {
 			require("codecompanion").setup({
 				interactions = {
 					chat = {
-						adapter = "openrouter",
+						adapter = {
+							name = "openrouter",
+							model = "cohere/north-mini-code:free",
+						},
+
+						sessions = {
+							-- Включить автоматическое сохранение
+							enabled = true,
+							autosave = true,
+						},
 					},
 					inline = {
-						adapter = "openrouter",
+						adapter = {
+							name = "openrouter",
+							model = "cohere/north-mini-code:free",
+						},
 					},
 				},
 			})
+
+			vim.keymap.set({ "n", "v" }, "<C-a>", "<cmd>CodeCompanionActions<cr>", { noremap = true, silent = true })
+			vim.keymap.set(
+				{ "n", "v" },
+				"<LocalLeader>a",
+				"<cmd>CodeCompanionChat Toggle<cr>",
+				{ noremap = true, silent = true }
+			)
+			vim.keymap.set("v", "ga", "<cmd>CodeCompanionChat Add<cr>", { noremap = true, silent = true })
+
+			-- Expand 'cc' into 'CodeCompanion' in the command line
+			vim.cmd([[cab cc CodeCompanion]])
 		end,
 	},
 }

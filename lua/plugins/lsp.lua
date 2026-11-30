@@ -56,7 +56,7 @@ return {
 			vim.lsp.enable("lua_ls")
 
 			-- Ручная активация Racket LSP
-			-- vim.lsp.enable("racket_langserver")
+			vim.lsp.enable("racket_langserver")
 			vim.lsp.enable("tinymist")
 
 			vim.lsp.enable("rust_analyzer")

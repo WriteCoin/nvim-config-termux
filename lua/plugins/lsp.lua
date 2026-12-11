@@ -62,6 +62,13 @@ return {
 			vim.lsp.enable("rust_analyzer")
 
 			vim.lsp.enable("ts_ls")
+
+			vim.lsp.config("clojure_lsp", {
+				cmd = { vim.fn.expand("~/bin/clojure-lsp") }, -- Обязательно измените на фактический путь
+				filetypes = { "clojure", "edn" },
+				root_markers = { "project.clj", "deps.edn", "build.boot", "shadow-cljs.edn", ".git", "bb.edn" },
+			})
+			vim.lsp.enable("clojure_lsp")
 		end,
 	},
 }

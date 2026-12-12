@@ -4,4 +4,4 @@ require("config.color")
 require("config/lazy")
 
 -- print('Start neovim')
-require("langmapper").automapping({ global = true, buffer = false })
+-- require("langmapper").automapping({ global = true, buffer = false })

@@ -47,20 +47,20 @@ vim.g.matchup_matchparen_offscreen = { method = "popup" }
 require("vim._core.ui2").enable()
 
 -- Настройка независимости ввода команд от раскладки клавиатуры (в дополнение к плагину langmapper.nvim)
-local function escape(str)
-	local escape_chars = [[;,."|\]]
-	return vim.fn.escape(str, escape_chars)
-end
-
-local en = [[`qwertyuiop[]asdfghjkl;'zxcvbnm]]
-local ru = [[ёйцукенгшщзхъфывапролджэячсмить]]
-local en_shift = [[~QWERTYUIOP{}ASDFGHJKL:"ZXCVBNM<>]]
-local ru_shift = [[ËЙЦУКЕНГШЩЗХЪФЫВАПРОЛДЖЭЯЧСМИТЬБЮ]]
-
-vim.opt.langmap = vim.fn.join({
-	escape(ru_shift) .. ";" .. escape(en_shift),
-	escape(ru) .. ";" .. escape(en),
-}, ",")
-
--- Тестовая привязка
-vim.keymap.set("n", "<leader>b", ':echo "ok"<CR>')
+-- local function escape(str)
+-- 	local escape_chars = [[;,."|\]]
+-- 	return vim.fn.escape(str, escape_chars)
+-- end
+--
+-- local en = [[`qwertyuiop[]asdfghjkl;'zxcvbnm]]
+-- local ru = [[ёйцукенгшщзхъфывапролджэячсмить]]
+-- local en_shift = [[~QWERTYUIOP{}ASDFGHJKL:"ZXCVBNM<>]]
+-- local ru_shift = [[ËЙЦУКЕНГШЩЗХЪФЫВАПРОЛДЖЭЯЧСМИТЬБЮ]]
+--
+-- vim.opt.langmap = vim.fn.join({
+-- 	escape(ru_shift) .. ";" .. escape(en_shift),
+-- 	escape(ru) .. ";" .. escape(en),
+-- }, ",")
+--
+-- -- Тестовая привязка
+-- vim.keymap.set("n", "<leader>b", ':echo "ok"<CR>')

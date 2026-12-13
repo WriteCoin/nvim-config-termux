@@ -21,7 +21,27 @@ return {
 	{
 		"windwp/nvim-autopairs",
 		event = "InsertEnter",
-		config = true,
+		config = function()
+			local npairs = require("nvim-autopairs")
+			local Rule = require("nvim-autopairs.rule")
+			local ts_conds = require("nvim-autopairs.ts-conds") -- требуется версия с поддержкой ts-conds
+
+			npairs.setup({
+				check_ts = true,
+			})
+
+			npairs.remove_rule("(")
+			npairs.remove_rule("[")
+			npairs.remove_rule("{")
+
+			-- Отключить автоматическое добавление парных символов в строках и комментариях
+			npairs.add_rules({
+				Rule("(", ")"):with_pair(ts_conds.is_not_ts_node({ "string", "comment" })),
+				Rule("[", "]"):with_pair(ts_conds.is_not_ts_node({ "string", "comment" })),
+				Rule("{", "}"):with_pair(ts_conds.is_not_ts_node({ "string", "comment" })),
+			})
+		end,
+		-- config = true,
 		-- use opts = {} for passing setup options
 		-- this is equivalent to setup({}) function
 	},

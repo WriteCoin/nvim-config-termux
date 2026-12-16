@@ -64,3 +64,5 @@ require("vim._core.ui2").enable()
 --
 -- -- Тестовая привязка
 -- vim.keymap.set("n", "<leader>b", ':echo "ok"<CR>')
+
+vim.o.conceallevel = 2

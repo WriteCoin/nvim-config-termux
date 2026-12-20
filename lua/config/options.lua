@@ -66,3 +66,15 @@ require("vim._core.ui2").enable()
 -- vim.keymap.set("n", "<leader>b", ':echo "ok"<CR>')
 
 vim.o.conceallevel = 2
+
+vim.lsp.config("lua_ls", {
+	settings = {
+		Lua = {
+			runtime = { version = "LuaJIT" },
+			diagnostics = { globals = { "vim" } },
+			workspace = {
+				library = vim.api.nvim_get_runtime_file("", true),
+			},
+		},
+	},
+})

@@ -66,8 +66,8 @@ return {
 					menu = { auto_show = true },
 					list = {
 						selection = {
-							preselect = true,
-							auto_insert = false,
+							preselect = false,
+							auto_insert = true,
 						},
 					},
 				},
@@ -84,7 +84,8 @@ return {
 				keymap = {
 					-- ["<Tab>"] = { "select_next", "fallback" },
 					-- ["<S-Tab>"] = { "select_prev", "fallback" },
-					["<Tab>"] = { "accept", "fallback" },
+					["<Tab>"] = { "accept", "select_next", "fallback" },
+					["<S-Tab>"] = { "select_prev", "fallback" },
 					["<Up>"] = { "select_prev", "fallback" },
 					["<Down>"] = { "select_next", "fallback" },
 					["<CR>"] = { "accept", "fallback" },

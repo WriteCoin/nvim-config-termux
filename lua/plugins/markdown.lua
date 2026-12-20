@@ -76,5 +76,11 @@ return {
 
 			-- see below for full list of options 👇
 		},
+		-- config = function()
+		-- 	-- 	vim.keymap.set("ca", "Obsidian_backlinks", "Obsidian backlinks")
+		-- 	vim.api.nvim_create_user_command("Obsidian_backlinks", function()
+		-- 		vim.cmd("Obsidian backlinks")
+		-- 	end, {})
+		-- end,
 	},
 }

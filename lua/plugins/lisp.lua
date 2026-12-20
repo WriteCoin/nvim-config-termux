@@ -14,4 +14,17 @@ return {
 		-- dependencies = { "guns/vim-sexp" },
 		dependencies = { "benknoble/vim-sexp" },
 	},
+	{
+		"Olical/conjure",
+		ft = { "clojure", "fennel" },
+		lazy = true,
+		init = function()
+			-- Здесь можно разместить глобальные настройки
+			vim.g["conjure#log#hud#enabled"] = false
+			-- Замените префикс по умолчанию <localleader> на клавишу, которая у вас свободна
+			vim.g["conjure#mapping#prefix"] = ";" -- пример: используйте ; в качестве префикса
+
+			vim.g["conjure#mapping#prefix"] = "\\"
+		end,
+	},
 }

@@ -69,6 +69,23 @@ return {
 				root_markers = { "project.clj", "deps.edn", "build.boot", "shadow-cljs.edn", ".git", "bb.edn" },
 			})
 			vim.lsp.enable("clojure_lsp")
+
+			vim.lsp.config("elixirls", {
+				cmd = {
+					"env",
+					"MIX_OS_CONCURRENCY_LOCK=0",
+					"/data/data/com.termux/files/home/Programs/elixir-ls-v0.31.1/language_server.sh",
+				},
+				-- settings = {
+				-- 	elixirLS = {
+				-- 		envVariables = {
+				-- 			MIX_OS_CONCURRENCY_LOCK = "0",
+				-- 		},
+				-- 	},
+				-- },
+			})
+
+			vim.lsp.enable("elixirls")
 		end,
 	},
 }
